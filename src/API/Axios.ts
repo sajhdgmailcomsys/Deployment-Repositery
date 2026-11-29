@@ -60,6 +60,12 @@ const processQueue = (error: unknown, token: string | null = null) => {
       error.response.status === HttpStatusCode.Unauthorized &&
       !originalRequest._retry
     ) {
+
+      const isUserSignedUp = localStorage.getItem("hasUserSignedUp") === "true";
+  if (!isUserSignedUp) {
+    window.location.href = "/signup";
+    return Promise.reject(error);
+  }
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });

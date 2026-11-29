@@ -58,12 +58,7 @@ function Login(): React.JSX.Element {
       );
       if (response.status === HttpStatusCode.Ok) {
         reset();
-        const isUserSignedUp = JSON.parse(
-          localStorage.getItem("hasUserSignedUp") ?? "null",
-        );
-        if (isUserSignedUp === null) {
-          localStorage.setItem("hasUserSignedUp", "true");
-        }
+        localStorage.setItem("hasUserSignedUp", "true");
         localStorage.setItem("accessToken", response.data.data.accessToken);
 
         navigate("/");

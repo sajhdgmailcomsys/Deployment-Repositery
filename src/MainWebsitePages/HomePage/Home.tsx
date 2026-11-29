@@ -8,7 +8,6 @@ import ErrorScreen1 from "../../Components/SharedComponents/ErrorScreens/ErrorSc
 import HomeHeader from "../../Components/MainWebsiteComponents/Home/HomeHeader";
 import api from "../../API/Axios";
 import axios, { HttpStatusCode } from "axios";
-import { useNavigate } from "react-router-dom";
 
 type homeProductType={
   productId:number,
@@ -33,7 +32,6 @@ function Home() {
   const [homeProductsData,setHomeProductsData]=useState<homeProductType[]>([]);
   const [page,setPage]=useState<number>(1);
   const pageSize:number=30;
-  const navigate= useNavigate();
   useEffect(() => {
       const handleOnline = () => {
         setIsError(false); 
@@ -45,19 +43,12 @@ function Home() {
     }, []);
 
 
-    useEffect(()=>{
-      
-    },[]);
+    
     
     
   
   useEffect(()=>{
-    const isUserSignedUp:boolean= JSON.parse(localStorage.getItem("hasUserSignedUp")??"false");
-      if(isUserSignedUp===false)
-      {
-        navigate("/signup");
-        return;
-      }
+    
     const getProductsForHome=async ()=>{
     try{
       setIsLoading(true);
